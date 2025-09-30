@@ -245,3 +245,103 @@ body {
         font-size: 2rem;
     }
 }
+
+/* Valentine Template Styles */
+.valentine-template {
+    position: relative;
+    min-height: 100vh;
+    background: #ffe5e0; /* Soft peach-pink */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.valentine-decor-left, .valentine-decor-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+.valentine-decor-left {
+    left: 0;
+}
+.valentine-decor-right {
+    right: 0;
+}
+.valentine-decor-left img, .valentine-decor-right img {
+    max-height: 400px;
+    width: auto;
+    opacity: 0.85;
+}
+.valentine-main-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.95);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(255, 0, 64, 0.08);
+    padding: 3rem 2rem;
+    max-width: 600px;
+    text-align: center;
+}
+.valentine-image-frame {
+    border: 4px solid #ffb6b9;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    background: #fff0f6;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+}
+.valentine-main-image {
+    max-width: 320px;
+    max-height: 220px;
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px rgba(255, 0, 64, 0.10);
+}
+.valentine-template .slide-title {
+    font-family: 'Pacifico', cursive, sans-serif;
+    color: #d72660;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+.valentine-template .slide-description {
+    color: #6d6875;
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+}
+.btn-pink {
+    background: #ffb6b9;
+    color: #fff;
+    border: none;
+    border-radius: 2rem;
+    padding: 0.75em 2em;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255, 0, 64, 0.10);
+    transition: background 0.2s, color 0.2s;
+    margin: 0 0.5em;
+    display: inline-block;
+}
+.btn-pink:hover, .btn-pink:focus {
+    background: #d72660;
+    color: #fff;
+    text-decoration: none;
+}
+@media (max-width: 900px) {
+    .valentine-decor-left img, .valentine-decor-right img {
+        max-height: 200px;
+    }
+    .valentine-main-content {
+        padding: 2rem 0.5rem;
+    }
+}
+@media (max-width: 600px) {
+    .valentine-main-content {
+        max-width: 98vw;
+        padding: 1rem 0.2rem;
+    }
+    .valentine-image-frame {
+        margin-bottom: 1rem;
+    }
+}
+/* End Valentine Template Styles */

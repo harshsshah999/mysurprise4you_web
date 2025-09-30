@@ -33,7 +33,7 @@ const Booking = sequelize.define('Booking', {
     allowNull: false
   },
   template_type: {
-    type: DataTypes.ENUM('immersive', 'split'),
+    type: DataTypes.STRING,
     defaultValue: 'immersive',
     allowNull: false
   }
