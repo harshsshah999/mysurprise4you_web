@@ -6,140 +6,612 @@
     <title>Dashboard - MySurprise4You</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
     <link href="/css/styles.css" rel="stylesheet">
     <style>
-        .flatpickr-input {
-            background-color: white !important;
-            cursor: pointer;
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-        .flatpickr-calendar {
-            z-index: 1050;
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
         }
+
+        .dashboard-container {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .dashboard-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card-modern:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header-modern {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1.5rem;
+            border: none;
+            position: relative;
+        }
+
+        .card-header-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .card-header-modern h3 {
+            margin: 0;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-modern {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+
+        .btn-success-modern {
+            background: var(--success-gradient);
+        }
+
+        .btn-warning-modern {
+            background: var(--warning-gradient);
+        }
+
+        .form-control-modern {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control-modern:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background: white;
+        }
+
         .template-option {
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-radius: 16px;
             border: 2px solid transparent;
-            margin-bottom: 0;
+            margin-bottom: 1rem;
+            overflow: hidden;
         }
-        .template-option.selected,
-        .template-option:focus,
-        .template-option:active {
-            border: 2px solid #0d6efd;
-            box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
-            background: #f0f8ff;
+
+        .template-option.selected {
+            border: 2px solid #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            transform: translateY(-2px);
         }
+
         .template-option:hover {
             transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 8px 24px rgba(13,110,253,0.10);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
         }
+
         .template-card {
-            background: #fff;
-            border-radius: 12px;
+            background: white;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
             height: 100%;
+            transition: all 0.3s ease;
         }
+
         .template-preview {
-            height: 120px;
+            height: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
             position: relative;
+            overflow: hidden;
         }
+
+        .template-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
         .preview-content {
             text-align: center;
             width: 100%;
+            position: relative;
+            z-index: 1;
         }
+
         .template-info {
-            padding: 1rem;
+            padding: 1.5rem;
             flex: 1;
         }
+
+        .template-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #2d3748;
+        }
+
+        .template-info p {
+            color: #718096;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
         .template-features {
-            margin-top: 0.5rem;
             display: flex;
             gap: 1rem;
             flex-wrap: wrap;
-            font-size: 0.95em;
-            color: #0d6efd;
+            font-size: 0.9em;
+            color: #667eea;
         }
+
+        .template-features span {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
         .template-features i {
-            margin-right: 0.3em;
+            margin-right: 0.5em;
+            width: 16px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #8b4513;
+        }
+
+        .status-active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #2d3748;
+        }
+
+        .slide-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .slide-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-label {
+            color: #718096;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .flatpickr-input {
+            background-color: white !important;
+            cursor: pointer;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .flatpickr-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .flatpickr-calendar {
+            z-index: 1050;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-modern.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        .btn-modern.loading .btn-text {
+            opacity: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #718096;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .empty-state p {
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+            
+            .template-preview {
+                height: 100px;
+            }
+            
+            .stats-number {
+                font-size: 2rem;
+            }
+        }
+
+        .welcome-message {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" font-size="12" fill="rgba(255,255,255,0.1)">♥</text></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .welcome-message h2 {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-message p {
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
         }
     </style>
 </head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<body>
+    <div class="dashboard-container">
+        <!-- Modern Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            <a class="navbar-brand" href="/">MySurprise4You</a>
+                <a class="navbar-brand" href="/">
+                    <i class="fas fa-heart me-2"></i>MySurprise4You
+                </a>
             <div class="navbar-nav ms-auto">
-                <span class="nav-item nav-link text-white" id="userEmail"></span>
-                <a class="nav-link" href="#" id="logoutBtn">Logout</a>
+                    <span class="nav-item nav-link text-dark" id="userEmail">
+                        <i class="fas fa-user-circle me-2"></i>
+                    </span>
+                    <a class="nav-link text-dark" href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
 
-    <main class="container py-5">
-        <!-- Create Booking Section -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h3 class="card-title mb-4">Create New Booking</h3>
-                <form id="bookingForm">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">Select Date and Time</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control" id="bookingDateTime" placeholder="Select date and time" readonly>
-                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1><i class="fas fa-magic me-3"></i>Your Dashboard</h1>
+                        <p>Create magical surprises and manage your bookings</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="stats-card">
+                                    <div class="stats-number" id="totalBookings">0</div>
+                                    <div class="stats-label">Bookings</div>
                                 </div>
-                                <small class="text-muted">Each booking is for 24 hours</small>
                             </div>
-                            <div class="mb-3">
-                                <label class="form-label">Recipient Name</label>
-                                <input type="text" class="form-control" id="recipientName" required>
+                            <div class="col-4">
+                                <div class="stats-card">
+                                    <div class="stats-number" id="activeBookings">0</div>
+                                    <div class="stats-label">Active</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stats-card">
+                                    <div class="stats-number" id="completedBookings">0</div>
+                                    <div class="stats-label">Completed</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Book Time Slot</button>
+                </div>
+            </div>
+        </div>
+
+    <main class="container py-5">
+            <!-- Welcome Message -->
+            <div class="welcome-message">
+                <h2><i class="fas fa-sparkles me-2"></i>Welcome back!</h2>
+                <p>Ready to create another unforgettable surprise? Let's make someone's day magical!</p>
+            </div>
+
+        <!-- Create Booking Section -->
+            <div class="card-modern mb-4">
+                <div class="card-header-modern">
+                    <h3><i class="fas fa-plus-circle me-2"></i>Create New Surprise</h3>
+                </div>
+                <div class="card-body p-4">
+                <form id="bookingForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-calendar-alt me-2"></i>Select Date & Time
+                                    </label>
+                                <div class="input-group">
+                                        <input type="text" class="form-control form-control-modern" id="bookingDateTime" placeholder="Choose when to deliver your surprise" readonly>
+                                        <span class="input-group-text bg-primary text-white">
+                                            <i class="fas fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>Each surprise runs for 24 hours
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">
+                                        <i class="fas fa-heart me-2"></i>Recipient Name
+                                    </label>
+                                    <input type="text" class="form-control form-control-modern" id="recipientName" placeholder="Who is this surprise for?" required>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-modern">
+                            <span class="btn-text">
+                                <i class="fas fa-magic me-2"></i>Create Surprise
+                            </span>
+                            <div class="loading-spinner"></div>
+                        </button>
                 </form>
             </div>
         </div>
 
         <!-- Bookings List -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h3 class="card-title mb-4">Your Bookings</h3>
-                <div id="bookingsList" class="list-group">
+            <div class="card-modern mb-4">
+                <div class="card-header-modern">
+                    <h3><i class="fas fa-list me-2"></i>Your Surprises</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div id="bookingsList">
                     <!-- Bookings will be loaded here -->
                 </div>
             </div>
         </div>
 
         <!-- Slides Editor (shows up when booking is selected) -->
-        <div id="slidesEditor" class="card shadow-sm d-none">
-            <div class="card-body">
-                <h3 class="card-title mb-4">Edit Slides</h3>
-                <div id="selectedBookingInfo" class="alert alert-info"></div>
+            <div id="slidesEditor" class="card-modern d-none">
+                <div class="card-header-modern">
+                    <h3><i class="fas fa-edit me-2"></i>Design Your Surprise</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div id="selectedBookingInfo" class="alert alert-info mb-4" style="border-radius: 12px; border: none; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0;">
+                        <i class="fas fa-info-circle me-2"></i>
+                    </div>
                 
                 <!-- Template Selector -->
-                <div class="template-selector mb-4">
-                    <h5 class="mb-3">Choose Template Style</h5>
-                    <div class="row g-3">
-                        <div class="col-md-6">
+                    <div class="template-selector mb-5">
+                        <h4 class="mb-4 fw-bold">
+                            <i class="fas fa-palette me-2"></i>Choose Your Style
+                        </h4>
+                        <p class="text-muted mb-4">Select the perfect template for your surprise</p>
+                        <div class="row g-4">
+                            <div class="col-lg-4 col-md-6">
                             <div class="template-option" data-template="immersive">
                                 <div class="template-card">
                                     <div class="template-preview" style="background: linear-gradient(135deg, #FEADA6, #F5EFEF);">
                                         <div class="preview-content">
-                                            <h3>Immersive</h3>
-                                            <p>Full-screen experience</p>
+                                                <h3><i class="fas fa-expand me-2"></i>Immersive</h3>
+                                                <p>Full-screen magic</p>
                                         </div>
                                     </div>
                                     <div class="template-info">
@@ -154,13 +626,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                            <div class="col-lg-4 col-md-6">
                             <div class="template-option" data-template="split">
                                 <div class="template-card">
                                     <div class="template-preview" style="background: linear-gradient(135deg, #A1C4FD, #C2E9FB);">
                                         <div class="preview-content">
-                                            <h3>Split</h3>
-                                            <p>Text & Image Side-by-Side</p>
+                                                <h3><i class="fas fa-columns me-2"></i>Split</h3>
+                                                <p>Balanced layout</p>
                                         </div>
                                     </div>
                                     <div class="template-info">
@@ -175,13 +647,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                            <div class="col-lg-4 col-md-6">
                             <div class="template-option" data-template="valentine">
                                 <div class="template-card">
                                     <div class="template-preview" style="background: linear-gradient(135deg, #ffe5e0, #ffb6b9);">
                                         <div class="preview-content">
-                                            <h3>Valentine</h3>
-                                            <p>Romantic, decorated style</p>
+                                                <h3><i class="fas fa-heart me-2"></i>Valentine</h3>
+                                                <p>Romantic & sweet</p>
                                         </div>
                                     </div>
                                     <div class="template-info">
@@ -203,31 +675,75 @@
                     <!-- Slides will be added here -->
                 </div>
 
-                <div class="mt-3">
-                    <button class="btn btn-primary" onclick="addSlide()">
-                        <i class="fas fa-plus"></i> Add Slide
+                    <div class="d-flex gap-3 mt-4">
+                        <button class="btn btn-modern" data-action="add-slide">
+                            <span class="btn-text">
+                                <i class="fas fa-plus me-2"></i>Add Slide
+                            </span>
+                            <div class="loading-spinner"></div>
                     </button>
-                    <button class="btn btn-success" onclick="saveSlides()">
-                        <i class="fas fa-save"></i> Save All Slides
-                    </button>
+                        <button class="btn btn-success-modern" data-action="save-slides">
+                            <span class="btn-text">
+                                <i class="fas fa-save me-2"></i>Save All Slides
+                            </span>
+                            <div class="loading-spinner"></div>
+                        </button>
+                    </div>
                 </div>
             </div>
+        </main>
         </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="/js/dashboard.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/dashboard-new.js"></script>
+    <script src="/js/dashboard-analytics.js"></script>
     <script>
+        // Enhanced template selection with analytics
         function initializeTemplateSelection() {
             const templateOptions = document.querySelectorAll('.template-option');
             templateOptions.forEach(option => {
-                option.addEventListener('click', () => {
-                    templateOptions.forEach(opt => opt.classList.remove('selected'));
+                option.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove selected class from all options
+                    templateOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                        opt.style.transform = '';
+                    });
+                    
+                    // Add selected class to clicked option
                     option.classList.add('selected');
+                    option.style.transform = 'translateY(-4px) scale(1.02)';
+                    
+                    // Track template selection
+                    if (window.dashboardAnalytics) {
+                        window.dashboardAnalytics.logEvent('template_selected', {
+                            template: option.dataset.template,
+                            timestamp: Date.now()
+                        });
+                    }
                 });
             });
         }
+
+        // Add analytics button to navbar
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.querySelector('.navbar-nav');
+            if (navbar) {
+                const analyticsBtn = document.createElement('a');
+                analyticsBtn.className = 'nav-link text-dark';
+                analyticsBtn.href = '#';
+                analyticsBtn.innerHTML = '<i class="fas fa-chart-line me-2"></i>Analytics';
+                analyticsBtn.onclick = (e) => {
+                    e.preventDefault();
+                    showAnalyticsSummary();
+                };
+                navbar.insertBefore(analyticsBtn, navbar.lastElementChild);
+            }
+        });
     </script>
 </body>
 </html>

@@ -35,11 +35,8 @@ const User = sequelize.define('User', {
 });
 
 User.prototype.validPassword = function(password) {
-  console.log('Validating password...');
-  console.log('Input password:', password);
-  console.log('Stored hash:', this.password);
+  // Security: Never log passwords or password hashes
   const isValid = bcrypt.compareSync(password, this.password);
-  console.log('Password validation result:', isValid);
   return isValid;
 };
 

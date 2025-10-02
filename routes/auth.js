@@ -104,6 +104,14 @@ router.post('/login', (req, res, next) => {
 });
 
 router.post('/logout', (req, res) => {
+  // Clear user cache on logout
+  if (req.user && req.user.id) {
+    const userCache = require('../app.js').userCache;
+    if (userCache) {
+      userCache.delete(req.user.id);
+    }
+  }
+  
   req.logout(() => res.sendStatus(200));
 });
 

@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fetch slides from API
     async function fetchSlides() {
+        console.log('Fetching slides from /api/slides/active');
         try {
             const response = await fetch('/api/slides/active');
             if (!response.ok) throw new Error('Failed to fetch slides');
@@ -51,11 +52,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render slides
     function renderSlides() {
+        console.log('Rendering slides:', slides);
         // Clear existing slides
         slidesContainer.innerHTML = '';
         indicatorsContainer.innerHTML = '';
 
+        if (slides.length === 0) {
+            console.log('No slides to render');
+            return;
+        }
+
         slides.forEach((slide, index) => {
+            console.log('Rendering slide:', slide);
             // Create slide element
             const slideElement = document.createElement('div');
             slideElement.className = `slide ${index === 0 ? 'active' : ''}`;
@@ -65,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 slideElement.style.backgroundImage = `url('${slide.background_value}')`;
             } else if (slide.background_type === 'gradient') {
                 slideElement.style.background = slide.background_value;
-            } else if (slide.background_type === 'solid') {
+            } else if (slide.background_type === 'solid' || slide.background_type === 'color') {
                 slideElement.style.backgroundColor = slide.background_value;
             }
 
@@ -74,7 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
             content.className = 'slide-content';
             
             // Use template to render slide content
-            content.innerHTML = currentTemplate.renderSlide(slide);
+            const renderedContent = currentTemplate.renderSlide(slide);
+            console.log('Rendered content:', renderedContent);
+            content.innerHTML = renderedContent;
             
             slideElement.appendChild(content);
             slidesContainer.appendChild(slideElement);

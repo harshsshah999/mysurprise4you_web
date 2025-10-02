@@ -39,6 +39,21 @@ const upload = multer({
   }
 });
 
+// Upload image endpoint
+router.post('/upload', auth, upload.single('image'), async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ message: 'No image file provided' });
+        }
+
+        const imageUrl = `/uploads/slides/${req.file.filename}`;
+        res.json({ url: imageUrl, filename: req.file.filename });
+    } catch (error) {
+        console.error('Error uploading image:', error);
+        res.status(500).json({ message: 'Failed to upload image', error: error.message });
+    }
+});
+
 // Get all slides for a booking
 router.get('/', auth, async (req, res) => {
   try {
@@ -90,15 +105,15 @@ router.get('/active', async (req, res) => {
     const now = new Date();
     console.log('Current time:', now);
 
-    // Find the active booking that includes the current time
-    const activeBooking = await Booking.findOne({
-      where: {
-        start_date: { [Op.lte]: now },
-        end_date: { [Op.gte]: now },
-        status: 'pending' // Include pending bookings as they should be visible
-      },
-      order: [['start_date', 'DESC']] // Get the most recent booking if multiple exist
-    });
+  // Find the active booking that includes the current time
+  const activeBooking = await Booking.findOne({
+    where: {
+      start_date: { [Op.lte]: now },
+      end_date: { [Op.gte]: now },
+      status: { [Op.in]: ['pending', 'active'] } // consider active window bookings
+    },
+    order: [['start_date', 'DESC']] // Get the most recent booking if multiple exist
+  });
 
     console.log('Active booking:', activeBooking ? activeBooking.toJSON() : null);
 
@@ -166,88 +181,134 @@ router.get('/active', async (req, res) => {
   }
 });
 
-// Create or update a slide
+// Create or update slides (handles both single slide and array of slides)
 router.post('/', auth, upload.single('image'), async (req, res) => {
     try {
-        const { bookingId, title, description, backgroundType, backgroundValue, order, id, link_title, link_url } = req.body;
+        const { bookingId, slides } = req.body;
         
-        // Validate required fields
-        if (!bookingId || !title || !backgroundType) {
-            return res.status(400).json({ message: 'Missing required fields' });
-        }
-
-        // Verify booking exists and belongs to user
-        const booking = await Booking.findOne({
-            where: {
-                id: bookingId,
-                user_id: req.user.id
+        // Check if this is an array of slides (from dashboard) or single slide
+        if (slides && Array.isArray(slides)) {
+            // Handle array of slides from dashboard
+            if (!bookingId) {
+                return res.status(400).json({ message: 'Booking ID is required' });
             }
-        });
 
-        if (!booking) {
-            return res.status(404).json({ message: 'Booking not found' });
-        }
-
-        let finalBackgroundValue = backgroundValue;
-
-        // Handle image upload
-        if (backgroundType === 'image' && req.file) {
-            finalBackgroundValue = `/uploads/slides/${req.file.filename}`;
-        } else if (backgroundType === 'image' && !backgroundValue && !req.file) {
-            return res.status(400).json({ message: 'Image is required for image background type' });
-        }
-
-        // Create or update slide
-        let slide;
-        if (id) {
-            // Update existing slide
-            slide = await Slide.findOne({
+            // Verify booking exists and belongs to user
+            const booking = await Booking.findOne({
                 where: {
-                    id: id,
-                    booking_id: bookingId
+                    id: bookingId,
+                    user_id: req.user.id
                 }
             });
 
-            if (!slide) {
-                return res.status(404).json({ message: 'Slide not found' });
+            if (!booking) {
+                return res.status(404).json({ message: 'Booking not found' });
             }
 
-            // If changing background type or uploading new image, delete old image
-            if (slide.background_type === 'image' && 
-                (backgroundType !== 'image' || (req.file && slide.background_value !== finalBackgroundValue))) {
-                const oldImagePath = path.join(__dirname, '../public', slide.background_value);
-                if (fs.existsSync(oldImagePath)) {
-                    fs.unlinkSync(oldImagePath);
-                }
-            }
-
-            await slide.update({
-                title,
-                description,
-                link_title,
-                link_url,
-                background_type: backgroundType,
-                background_value: finalBackgroundValue,
-                order: order || 0
+            // Delete existing slides for this booking
+            await Slide.destroy({
+                where: { booking_id: bookingId }
             });
+
+            // Create new slides
+            const createdSlides = [];
+            for (const slideData of slides) {
+                const slide = await Slide.create({
+                    booking_id: bookingId,
+                    title: slideData.title || '',
+                    description: slideData.description || '',
+                    link_title: slideData.link_title || '',
+                    link_url: slideData.link_url || '',
+                    background_type: slideData.background_type || 'color',
+                    background_value: slideData.background_value || '#ff6b6b',
+                    order: slideData.order || 0
+                });
+                createdSlides.push(slide);
+            }
+
+            res.json({ message: 'Slides saved successfully', slides: createdSlides });
         } else {
-            // Create new slide
-            slide = await Slide.create({
-                booking_id: bookingId,
-                title,
-                description,
-                link_title,
-                link_url,
-                background_type: backgroundType,
-                background_value: finalBackgroundValue,
-                order: order || 0
-            });
-        }
+            // Handle single slide (legacy support)
+            const { title, description, backgroundType, backgroundValue, order, id, link_title, link_url } = req.body;
+            
+            // Validate required fields
+            if (!bookingId || !title || !backgroundType) {
+                return res.status(400).json({ message: 'Missing required fields' });
+            }
 
-        res.json(slide);
+            // Verify booking exists and belongs to user
+            const booking = await Booking.findOne({
+                where: {
+                    id: bookingId,
+                    user_id: req.user.id
+                }
+            });
+
+            if (!booking) {
+                return res.status(404).json({ message: 'Booking not found' });
+            }
+
+            let finalBackgroundValue = backgroundValue;
+
+            // Handle image upload
+            if (backgroundType === 'image' && req.file) {
+                finalBackgroundValue = `/uploads/slides/${req.file.filename}`;
+            } else if (backgroundType === 'image' && !backgroundValue && !req.file) {
+                return res.status(400).json({ message: 'Image is required for image background type' });
+            }
+
+            // Create or update slide
+            let slide;
+            if (id) {
+                // Update existing slide
+                slide = await Slide.findOne({
+                    where: {
+                        id: id,
+                        booking_id: bookingId
+                    }
+                });
+
+                if (!slide) {
+                    return res.status(404).json({ message: 'Slide not found' });
+                }
+
+                // If changing background type or uploading new image, delete old image
+                if (slide.background_type === 'image' && 
+                    (backgroundType !== 'image' || (req.file && slide.background_value !== finalBackgroundValue))) {
+                    const oldImagePath = path.join(__dirname, '../public', slide.background_value);
+                    if (fs.existsSync(oldImagePath)) {
+                        fs.unlinkSync(oldImagePath);
+                    }
+                }
+
+                await slide.update({
+                    title,
+                    description,
+                    link_title,
+                    link_url,
+                    background_type: backgroundType,
+                    background_value: finalBackgroundValue,
+                    order: order || 0
+                });
+            } else {
+                // Create new slide
+                slide = await Slide.create({
+                    booking_id: bookingId,
+                    title,
+                    description,
+                    link_title,
+                    link_url,
+                    background_type: backgroundType,
+                    background_value: finalBackgroundValue,
+                    order: order || 0
+                });
+            }
+
+            res.json(slide);
+        }
     } catch (err) {
-        console.error('Error creating/updating slide:', err);
-        res.status(500).json({ message: 'Failed to save slide', error: err.message });
+        console.error('Error creating/updating slides:', err);
+        res.status(500).json({ message: 'Failed to save slides', error: err.message });
     }
 });
 

@@ -48,6 +48,22 @@ body {
     transition: all 0.3s ease;
 }
 
+.nav-loading {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+}
+
+.nav-user-info {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
 .nav-btn:last-child {
     background-color: #007bff;
 }
@@ -656,5 +672,266 @@ body {
     /* Split Template Responsive */
     .split-template .slide-title {
         font-size: 1.5rem;
+    }
+}
+
+/* ===========================================
+   CLEAN VALENTINE THEME STYLES
+   =========================================== */
+
+/* Valentine Template Base */
+.valentine-template {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Layer */
+.valentine-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.valentine-bg-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.valentine-bg-color {
+    width: 100%;
+    height: 100%;
+}
+
+.valentine-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(196, 69, 105, 0.1));
+}
+
+/* Subtle Hearts */
+.valentine-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.3;
+    animation: gentleFloat 8s ease-in-out infinite;
+}
+
+.heart-1 {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart-2 {
+    top: 25%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.heart-3 {
+    top: 70%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+        opacity: 0.6;
+    }
+}
+
+/* Content Layer */
+.valentine-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.valentine-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.valentine-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b9d, #c44569, #f8b500);
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Header */
+.valentine-header {
+    margin-bottom: 2rem;
+}
+
+.valentine-icon {
+    font-size: 2.5rem;
+    color: #ff6b9d;
+    margin-bottom: 1rem;
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.valentine-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Body */
+.valentine-body {
+    text-align: center;
+}
+
+.valentine-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.valentine-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.valentine-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.valentine-button:hover::before {
+    left: 100%;
+}
+
+.valentine-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 107, 157, 0.4);
+}
+
+.button-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.valentine-button:hover .button-icon {
+    transform: translateX(3px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .valentine-content {
+        padding: 1rem;
+    }
+    
+    .valentine-card {
+        padding: 2rem;
+    }
+    
+    .valentine-title {
+        font-size: 2rem;
+    }
+    
+    .valentine-description {
+        font-size: 1.1rem;
+    }
+    
+    .valentine-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .valentine-card {
+        padding: 1.5rem;
+    }
+    
+    .valentine-title {
+        font-size: 1.8rem;
+    }
+    
+    .valentine-description {
+        font-size: 1rem;
+    }
+    
+    .valentine-icon {
+        font-size: 2rem;
     }
 } 

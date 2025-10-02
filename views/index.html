@@ -28,14 +28,18 @@
 <body>
     <nav class="top-nav">
         <div class="logo">
-            <a href="/" aria-label="Home">MySurprise4You</a>
+            <a href="/" aria-label="Home">
+                <i class="fas fa-heart me-2"></i>MySurprise4You
+            </a>
         </div>
         <button class="menu-btn" aria-label="Toggle menu">
             <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
         <div class="nav-links">
-            <a href="/auth.html" class="nav-btn">Sign In</a>
-            <a href="/dashboard.html" class="nav-btn">Dashboard</a>
+            <!-- Navigation will be dynamically updated based on auth status -->
+            <div class="nav-loading">
+                <i class="fas fa-spinner fa-spin me-2"></i>Loading...
+            </div>
         </div>
     </nav>
 
@@ -66,6 +70,7 @@
         <p>&copy; 2023 MySurprise4You. All rights reserved.</p>
     </footer>
 
+    <script src="/js/auth-guard.js"></script>
     <script src="/js/templates.js"></script>
     <script src="/js/slides.js" defer></script>
     <script>
@@ -97,6 +102,31 @@
                 linkElement.style.display = 'none';
             }
         }
+
+        // Wait for auth guard to initialize before updating UI
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Wait for auth guard to be ready
+            let attempts = 0;
+            while (!window.authGuard && attempts < 50) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                attempts++;
+            }
+            
+            if (window.authGuard) {
+                window.authGuard.updateUI();
+            } else {
+                console.warn('Auth guard not available, showing default navigation');
+                // Fallback to default navigation
+                const navLinks = document.querySelector('.nav-links');
+                if (navLinks) {
+                    navLinks.innerHTML = `
+                        <a href="/auth.html" class="nav-btn">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </a>
+                    `;
+                }
+            }
+        });
     </script>
 </body>
 </html> 
