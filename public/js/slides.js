@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 slideElement.style.backgroundImage = `url('${slide.background_value}')`;
             } else if (slide.background_type === 'gradient') {
                 slideElement.style.background = slide.background_value;
-            } else if (slide.background_type === 'solid' || slide.background_type === 'color') {
+            } else if (slide.background_type === 'color') {
                 slideElement.style.backgroundColor = slide.background_value;
             }
 

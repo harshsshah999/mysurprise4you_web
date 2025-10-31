@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+ 
 /* Reset and base styles */
 * {
     margin: 0;
@@ -6,7 +8,7 @@
 }
 
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: 'Inter', 'Arial', sans-serif;
     background-color: #000;
     color: #fff;
     overflow: hidden;
@@ -549,6 +551,42 @@ body {
     }
 }
 
+/* ===========================================
+   BIRTHDAY THEME (mirrors Valentine layout)
+   =========================================== */
+.birthday-v2 { position: fixed; top: 0; left: 0; min-height: 100vh; width: 100%; overflow: hidden; background: #4F46E5; z-index: 2000; }
+.bday-v2-inner { position: relative; z-index: 10; padding: 32px; }
+.bday-v2-header { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; color: #fff; }
+.bday-v2-brand, .bday-v2-tag { display: flex; align-items: center; gap: 12px; color: #fff; }
+.bday-v2-badge { position: absolute; left: 50%; transform: translateX(-50%); width: 48px; height: 48px; border-radius: 999px; border: 4px solid #fff; }
+.bday-v2-title { text-align: center; margin-bottom: 24px; }
+.bday-v2-title h1 { color: #fff; font-size: 3.75rem; line-height: 1; letter-spacing: 0.05em; margin-bottom: 12px; text-transform: uppercase; }
+.bday-v2-title p { color: #fff; font-size: 1.25rem; }
+.bday-v2-image { max-width: 800px; margin: 0 auto 24px; }
+.bday-v2-img { width: 100%; height: auto; display: block; mix-blend-multiply: multiply; filter: saturate(120%) brightness(0.95); }
+.bday-v2-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1024px; margin: 0 auto; padding: 0 32px; }
+.bday-v2-action-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; cursor: pointer; background: none; border: none; transition: opacity .2s ease; }
+.bday-v2-action-btn span { font-size: 1.5rem; }
+.bday-v2-action-btn:hover { opacity: .85; }
+.bday-button { display: inline-flex; align-items: center; gap: .5rem; color: #fff; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all .3s ease; position: relative; overflow: hidden; border: 2px solid rgba(255,255,255,.9); background: transparent; }
+.bday-button:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+.bday-v2-dots-top { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 256px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.bday-v2-dots-top span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.85); }
+.bday-v2-confetti { position: absolute; width: 140px; height: 140px; pointer-events: none; }
+.bday-v2-confetti-tl { left: 0; top: 80px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9) 2px, transparent 3px) 0 0/18px 18px; }
+.bday-v2-confetti-tr { right: 0; top: 80px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9) 2px, transparent 3px) 0 0/18px 18px; }
+.bday-v2-balloon { position: absolute; width: 40px; height: 56px; background: rgba(255,255,255,.9); border-radius: 40px 40px 36px 36px; }
+.bday-v2-balloon:after { content: ''; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); width: 2px; height: 30px; background: rgba(255,255,255,.8); }
+.bday-v2-balloon-l { left: 64px; top: 260px; }
+.bday-v2-balloon-r { right: 64px; top: 320px; }
+@media (max-width: 768px) {
+  .bday-v2-title h1 { font-size: 3rem; }
+  .bday-v2-actions { padding: 0 24px; }
+}
+@media (max-width: 480px) {
+  .bday-v2-title h1 { font-size: 2.5rem; }
+  .bday-v2-title p { font-size: 1.1rem; }
+}
 /* ===== RESPONSIVE STYLES ===== */
 
 @media (max-width: 768px) {
@@ -687,6 +725,73 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Valentine V2 (Lovebird) */
+.valentine-v2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #F06D6D;
+    z-index: 2000;
+}
+
+.val-v2-decor { position: absolute; color: rgba(255,255,255,0.85); }
+.val-v2-decor svg { width: 100%; height: 100%; display: block; }
+.val-v2-arrow-tl { left: 0; top: 100px; width: 48px; height: 48px; }
+.val-v2-sunburst-tr { right: 0; top: 90px; width: 64px; height: 64px; }
+.val-v2-cross-l1 { left: 64px; top: 250px; width: 30px; height: 30px; color: rgba(255,255,255,0.7); }
+.val-v2-cross-l2 { left: 64px; top: 330px; width: 35px; height: 35px; color: rgba(255,255,255,0.7); }
+.val-v2-star-r1 { right: 64px; top: 240px; width: 25px; height: 25px; }
+.val-v2-star-r2 { right: 80px; top: 310px; width: 30px; height: 30px; }
+.val-v2-star-r3 { right: 64px; top: 370px; width: 35px; height: 35px; }
+.val-v2-arrow-br { right: 16px; bottom: 80px; width: 56px; height: 56px; }
+.val-v2-star-bl { left: 180px; bottom: 120px; width: 25px; height: 25px; color: rgba(255,255,255,0.6); }
+.val-v2-star-br { right: 250px; bottom: 110px; width: 30px; height: 30px; color: rgba(255,255,255,0.6); }
+
+.val-v2-dots-top {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 256px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+}
+.val-v2-dots-top span {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.85);
+}
+
+.val-v2-inner { position: relative; z-index: 10; padding: 32px; }
+.val-v2-header { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+.val-v2-brand, .val-v2-tag { display: flex; align-items: center; gap: 12px; color: #fff; }
+.val-v2-heart { filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+.val-v2-badge { position: absolute; left: 50%; transform: translateX(-50%); width: 48px; height: 48px; border-radius: 999px; border: 4px solid #fff; }
+
+.val-v2-title { text-align: center; margin-bottom: 24px; }
+.val-v2-title h1 { color: #fff; font-size: 3.75rem; line-height: 1; letter-spacing: 0.05em; margin-bottom: 12px; text-transform: uppercase; }
+.val-v2-title p { color: #fff; font-size: 1.25rem; }
+
+.val-v2-image { max-width: 800px; margin: 0 auto 24px; }
+.val-v2-img { width: 100%; height: auto; display: block; mix-blend-multiply: multiply; filter: sepia(100%) saturate(300%) hue-rotate(310deg) brightness(0.9); }
+
+.val-v2-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1024px; margin: 0 auto; padding: 0 32px; }
+.val-v2-action-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; cursor: pointer; background: none; border: none; transition: opacity .2s ease; }
+.val-v2-action-btn span { font-size: 1.5rem; }
+.val-v2-action-btn:hover { opacity: .8; }
+
+@media (max-width: 768px) {
+    .val-v2-title h1 { font-size: 3rem; }
+    .val-v2-actions { padding: 0 24px; }
+}
+
+@media (max-width: 480px) {
+    .val-v2-title h1 { font-size: 2.5rem; }
+    .val-v2-title p { font-size: 1.1rem; }
 }
 
 /* Background Layer */
@@ -852,7 +957,6 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: linear-gradient(135deg, #ff6b9d, #c44569);
     color: white;
     padding: 1rem 2rem;
     border-radius: 50px;
@@ -860,29 +964,15 @@ body {
     font-weight: 600;
     font-size: 1.1rem;
     transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
     position: relative;
     overflow: hidden;
-}
-
-.valentine-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-    transition: left 0.5s ease;
-}
-
-.valentine-button:hover::before {
-    left: 100%;
+    border: 2px solid rgba(255,255,255,0.9);
+    background: transparent;
 }
 
 .valentine-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(255, 107, 157, 0.4);
+    background: rgba(255,255,255,0.1);
 }
 
 .button-icon {
